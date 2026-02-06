@@ -1,8 +1,7 @@
-import assert_string from "./helper/assert_string";
-import get_mobile_number_pattern from "./helper/get_mobile_number_pattern";
-import sanitise_string from "./helper/sanitise_string";
-import { CountryCodeOption, NetworkOperator } from "./helper/type/types";
-
+import { CountryCodeOption, NetworkOperator } from "../types";
+import { assertString } from "../utils/assert-string";
+import { getMobileNumberPattern } from "../utils/get-mobile-number-pattern";
+import { sanitiseString } from "../utils/sanitise-string";
 
 interface MobileNumberOptions {
     allowedOperators?: NetworkOperator[],
@@ -17,18 +16,18 @@ interface MobileNumberOptions {
  */
 const isMobileNumberValid = (num: string, options?: MobileNumberOptions) => {
     // Assert argument is string.
-    assert_string(num);
+    assertString(num);
 
     // Sanitise the number:
-    num = sanitise_string(num);
+    num = sanitiseString(num);
 
     // Parse the options
     options = options || {};
     // Defaults
     const allowedOperators = options.allowedOperators || [];
-    const countryCode = options.countryCode || "optional";    
+    const countryCode = options.countryCode || "optional";
 
-    const patt = get_mobile_number_pattern(countryCode, allowedOperators);
+    const patt = getMobileNumberPattern(countryCode, allowedOperators);
     return patt.test(num);
 };
 

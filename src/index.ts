@@ -1,10 +1,10 @@
 import { version } from "../package.json";
-import parseMobileNumber from "./lib/parseMobileNumber";
-import parseLandlineNumber from "./lib/parseLandlineNumber";
-import isMobileNumberValid from "./lib/isMobileNumberValid";
-import isNUITValid from "./lib/isNUITValid";
-import isIBANValid from "./lib/isIBANValid";
-import isLandlineNumberValid from "./lib/isLandlineNumberValid";
+import parseMobileNumber from "./lib/parse-mobile-number";
+import parseLandlineNumber from "./lib/parse-landline-number";
+import isMobileNumberValid from "./lib/is-mobile-number-valid";
+import isNUITValid from "./lib/is-nuit-valid";
+import isIBANValid from "./lib/is-iban-valid";
+import isLandlineNumberValid from "./lib/is-landline-number-valid";
 
 
 export {
