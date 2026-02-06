@@ -1,6 +1,6 @@
-import assert_string from "./helper/assert_string";
-import { NUITPattern } from "./helper/constant/Patterns";
-import sanitise_string from "./helper/sanitise_string";
+import { assertString } from "../utils/assert-string";
+import { NUITPattern } from "../utils/patterns";
+import { sanitiseString } from "../utils/sanitise-string";
 
 /**
  * Check if a mozambican Número Único de Identificação Tributária (NUIT)
@@ -12,10 +12,10 @@ import sanitise_string from "./helper/sanitise_string";
  */
 const isNUITValid = (nuit: string): boolean => {
     // Assert type string
-    assert_string(nuit);
+    assertString(nuit);
 
     // Sanitise nuit
-    nuit = sanitise_string(nuit);
+    nuit = sanitiseString(nuit);
 
     if (nuit) {
         return NUITPattern.test(nuit);

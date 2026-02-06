@@ -1,6 +1,6 @@
-import { LandlineNDCPattern, TmcelNDCPattern, VodacomNDCPattern, MovitelNDCPattern } from "./constant/Patterns";
-import assert_string from "./assert_string";
-import { NDC, NetworkOperatorSpec } from "./type/types";
+import { LandlineNDCPattern, TmcelNDCPattern, VodacomNDCPattern, MovitelNDCPattern } from "./patterns";
+import { assertString } from "./assert-string";
+import { NDC, NetworkOperatorInfo } from "../types";
 
 /**
  * Get the network operator from any mozambican valid `ndc` (National Destination Code),
@@ -8,18 +8,18 @@ import { NDC, NetworkOperatorSpec } from "./type/types";
  * 
  * @param ndc The national destination code (E.g: 82, 84 or 293) to check for.
  * @throws if the provided ndc is not of type string
- * @returns {NetworkOperatorSpec} network operator information.
+ * @returns {NetworkOperatorInfo} network operator information.
  */
-const ndc_to_operator = (ndc: NDC | string): NetworkOperatorSpec | null => {
-    assert_string(ndc);
+export const convertNdcToOperator = (ndc: NDC | string): NetworkOperatorInfo | null => {
+    assertString(ndc);
 
     if (VodacomNDCPattern.test(ndc)) {
         return {
             name: "Vodacom Moçambique",
             shortName: "Vodacom"
         };
-    
-    } else if (MovitelNDCPattern.test(ndc)){
+
+    } else if (MovitelNDCPattern.test(ndc)) {
         return {
             name: "Movitel, S.A.",
             shortName: "Movitel"
@@ -30,10 +30,8 @@ const ndc_to_operator = (ndc: NDC | string): NetworkOperatorSpec | null => {
             name: "Moçambique Telecom, S.A.",
             shortName: "Tmcel"
         };
-        
+
     } else {
         return null;
     }
 };
-
-export default ndc_to_operator;

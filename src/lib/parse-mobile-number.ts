@@ -1,24 +1,10 @@
-import assert_string from "./helper/assert_string";
-import ndc_to_operator from "./helper/ndc_to_operator";
-import { MobilePattern } from "./helper/constant/Patterns";
-import ResultInterface from "./helper/interface/ResultInterface";
-import { LineType, NetworkOperatorSpec } from "./helper/type/types";
-import sanitise_string from "./helper/sanitise_string";
-
-
-
-/**
- * Response type for this validation
- */
-type MobileNumberSpec = {
-    number: string,
-    localFormat: string,
-    internationalFormat: string,
-    includesCountryCode: boolean,
-    nationalDestinationCode: string,
-    operator: NetworkOperatorSpec,
-    lineType: LineType
-}
+import { LineType, NetworkOperatorInfo } from "../types";
+import { assertString } from "../utils/assert-string";
+import { convertNdcToOperator } from "../utils/convert-ndc-to-operator";
+import ResultInterface from "../utils/interface/ResultInterface";
+import { MobilePattern } from "../utils/patterns";
+import { sanitiseString } from "../utils/sanitise-string";
+import { MobileNumberInfo } from "../types";
 
 
 /**
@@ -29,12 +15,12 @@ type MobileNumberSpec = {
  * 
  * @throws if the provided argument is not of type string.
  */
-const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
+const parseMobileNumber = (num: string): ResultInterface<MobileNumberInfo> => {
     // Assert string
-    assert_string(num);
+    assertString(num);
 
     // Sanitise the string:
-    num = sanitise_string(num);
+    num = sanitiseString(num);
 
     /**
      * Is the mobile number a valid mozambican one?
@@ -44,9 +30,8 @@ const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
 
     /**
      * More information related to the landline number when it is valid.
-     * @type {MobileNumberSpec | null}
      */
-    let data: MobileNumberSpec = null;
+    let data: MobileNumberInfo | null = null;
 
     // The check through regex of the provided number.
     const matched = num.match(MobilePattern);
@@ -66,7 +51,7 @@ const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
          * @type {boolean}
          */
         const includesCountryCode: boolean = matched[1] !== undefined;
-        
+
         /**
          * The provided number in local format.
          * This is also refered as the National (Significant) Number or NSN for short.
@@ -76,7 +61,7 @@ const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
          * @type {string}
          */
         const localFormat: string = matched[3];
-        
+
         /**
          * The provided number formatted to use for international calls.
          * This is the `localFormat` with the country code prefixed to it.
@@ -90,13 +75,12 @@ const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
          * @type {string}
          */
         const nationalDestinationCode: string = matched[4];
-        
+
         /**
          * The network operator whose NDC is assigned to.
-         * @type {NetworkOperatorSpec | null}
          */
-        const operator: NetworkOperatorSpec | null = ndc_to_operator(nationalDestinationCode);
-        
+        const operator = convertNdcToOperator(nationalDestinationCode);
+
         /**
          * The type of line the phone number is of.
          * Will always be "mobile" for this method.
@@ -106,7 +90,7 @@ const parseMobileNumber = (num: string): ResultInterface<MobileNumberSpec> => {
          */
         const lineType: LineType = "mobile";
 
-        data  = {
+        data = {
             number,
             localFormat,
             internationalFormat,

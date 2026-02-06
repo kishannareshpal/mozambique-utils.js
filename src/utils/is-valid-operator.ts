@@ -1,4 +1,4 @@
-import { NETWORK_OPERATORS } from "./constant/Constants";
+import { NETWORK_OPERATORS } from "./constants";
 
 
 /**
@@ -7,12 +7,10 @@ import { NETWORK_OPERATORS } from "./constant/Constants";
  * @param networkOp the network operator to check
  * @returns the network operator to check
  */
-const is_valid_operator = (networkOp: string): boolean => {
+export const isValidOperator = (networkOp: string): boolean => {
     if (networkOp) {
         networkOp = networkOp.toLowerCase();
         return NETWORK_OPERATORS.includes(networkOp);
     }
     return false;
 };
-
-export default is_valid_operator;

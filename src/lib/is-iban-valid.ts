@@ -1,6 +1,6 @@
-import assert_string from "./helper/assert_string";
-import sanitise_string from "./helper/sanitise_string";
-import { IBANPattern } from "./helper/constant/Patterns";
+import { assertString } from "../utils/assert-string";
+import { IBANPattern } from "../utils/patterns";
+import { sanitiseString } from "../utils/sanitise-string";
 
 /**
  * Checks whether a mozambican International Bank Account Number (IBAN)
@@ -19,12 +19,12 @@ import { IBANPattern } from "./helper/constant/Patterns";
  */
 const isIBANValid = (iban: string): boolean => {
     // Assert type string
-    assert_string(iban);
+    assertString(iban);
 
     // Sanitise the iban
-    iban = sanitise_string(iban);
+    iban = sanitiseString(iban);
     iban = iban.toLowerCase();
-    
+
     if (iban) {
         // Make sure it has a length of 25 (including the two trailing country code and all)
         const isPatternValid = IBANPattern.test(iban);
@@ -33,12 +33,12 @@ const isIBANValid = (iban: string): boolean => {
         // Check digits based on the scheme defined in ISO-7064 (MOD 97).
         // Move the first four chars to the right end of the iban
         const displaced = iban.substring(4, iban.length) + iban.substring(0, 4);
-        
+
         // Convert the alpha characters to numeric characters in accordance to 6.2.3 of ISO-1316-1.
         const MZ_DIGITS = "2235";
         const numeric = displaced.replace("mz", MZ_DIGITS);
         // Calculate the modulo 97 (the remainder after division by 97) - should be 1!
-        const remainder = Array.from(numeric).map(c => parseInt(c)).reduce((remainder, value) => (remainder * 10 + value) % 97,0);
+        const remainder = Array.from(numeric).map(c => parseInt(c)).reduce((remainder, value) => (remainder * 10 + value) % 97, 0);
         return remainder === 1;
     }
     return false;
